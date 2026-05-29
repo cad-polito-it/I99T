@@ -4585,7 +4585,6 @@ ENTITY registers IS
    PORT ( 
       a_bus : IN a_bus_type;
       clock : IN std_logic;
-      clock : IN std_logic;
       digital_input : IN twentyone_bit_vector;
       en_fbk_store_034 : IN std_logic;
       en_fbk_store_125 : IN std_logic;
@@ -6464,7 +6463,7 @@ USE work.uni_types.all;
 ENTITY inj_ctrl IS
    PORT ( 
       a_bus : IN a_bus_type;
-      clock : IN std_logic;
+      clock_input : IN std_logic;
       cs : IN std_logic;
       digital_input : IN twentyone_bit_vector;
       ds : IN std_logic;
@@ -6484,7 +6483,7 @@ ENTITY inj_ctrl IS
       vehicle_speed : IN std_logic;
       v_fbk : IN inj_type;
       cam_smot : OUT std_logic;
-      clock : OUT std_logic;
+      clock_output : OUT std_logic;
       digital_output : OUT byte;
       hlo : OUT inj_t3_type;
       in_speed_lev : OUT std_logic;
@@ -6625,7 +6624,6 @@ ARCHITECTURE behav OF inj_ctrl IS
    COMPONENT registers
       PORT ( 
          a_bus : IN a_bus_type;
-         clock : IN std_logic;
          clock : IN std_logic;
          digital_input : IN twentyone_bit_vector;
          en_fbk_store_034 : IN std_logic;
@@ -6862,14 +6860,14 @@ BEGIN
 
    instance_clock_gen : clock_gen
       PORT MAP ( 
-         clock,
+         clock_input,
          rst,
          clock_internal
       );
 
    instance_d_bus_interface : d_bus_interface
       PORT MAP ( 
-         clock,
+         clock_input,
          cs,
          ds,
          rst,
@@ -6928,7 +6926,6 @@ BEGIN
       PORT MAP ( 
          a_bus,
          clock_internal,
-         clock,
          digital_input,
          en_fbk_store_034,
          en_fbk_store_125,
@@ -7018,7 +7015,7 @@ BEGIN
       );
 
    -- Internal Buffered Signal Mappings
-   clock <= clock_internal ;
+   clock_output <= clock_internal ;
 
 END behav ;
  
@@ -7095,7 +7092,7 @@ USE work.uni_types.all;
 ENTITY b30 IS
    PORT ( 
       a_bus : IN a_bus_type;
-      clock : IN std_logic;
+      clock_input : IN std_logic;
       cs : IN std_logic;
       digital_input : IN twentyone_bit_vector;
       ds : IN std_logic;
@@ -7115,7 +7112,7 @@ ENTITY b30 IS
       vehicle_speed : IN std_logic;
       v_fbk : IN inj_type;
       cam_smot : OUT std_logic;
-      clock : OUT std_logic;
+      clock_output : OUT std_logic;
       digital_output : OUT byte;
       hlo : OUT inj_t3_type;
       in_speed_lev : OUT std_logic;
@@ -7153,7 +7150,7 @@ ARCHITECTURE behav OF b30 IS
    COMPONENT inj_ctrl
       PORT ( 
          a_bus : IN a_bus_type;
-         clock : IN std_logic;
+         clock_input : IN std_logic;
          cs : IN std_logic;
          digital_input : IN twentyone_bit_vector;
          ds : IN std_logic;
@@ -7173,7 +7170,7 @@ ARCHITECTURE behav OF b30 IS
          vehicle_speed : IN std_logic;
          v_fbk : IN inj_type;
          cam_smot : OUT std_logic;
-         clock : OUT std_logic;
+         clock_output : OUT std_logic;
          digital_output : OUT byte;
          hlo : OUT inj_t3_type;
          in_speed_lev : OUT std_logic;
@@ -7211,7 +7208,7 @@ BEGIN
    instance_inj_ctrl : inj_ctrl
       PORT MAP ( 
          a_bus,
-         clock,
+         clock_input,
          cs,
          digital_input,
          ds,
@@ -7231,7 +7228,7 @@ BEGIN
          vehicle_speed,
          v_fbk,
          cam_smot,
-         clock,
+         clock_output,
          digital_output,
          hlo,
          in_speed_lev,
